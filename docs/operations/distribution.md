@@ -44,7 +44,7 @@
 |---|---|
 | WebAssembly（浏览器、Node） | 已验证：Chrome、Node 22/23、TanStack Start 生产构建 |
 | `x86_64-unknown-linux-musl`、`aarch64-unknown-linux-musl` | 已验证：静态链接，不依赖发行版的 glibc 版本；在 GitHub 官方 x64 与 arm64 runner 上构建并验收（真实 TTY） |
-| `aarch64-apple-darwin` | 已验证：在 macOS 14 runner 上构建并验收 |
+| `aarch64-apple-darwin` | 在 macOS 15 runner 上构建并验收（真实 TTY） |
 | 服务镜像 `linux/amd64`、`linux/arm64` | 已验证：各在原生 runner 上构建并冒烟测试 |
 | darwin-x64、win32-x64 | 计划，没有验证。Windows 的终端处理（备用屏、信号、resize）与 Unix 不同，需要单独实现；darwin-x64 的官方 runner 在退役，需另选 |
 
@@ -86,12 +86,11 @@
 | 配置 | 位置 | 说明 |
 |---|---|---|
 | `npm` 环境 | 仓库 Settings → Environments，名称 `npm` | 部署分支只允许 `main`；开启 Required reviewers，每次发布前需要人工批准（npm 的版本一旦发布不能重发） |
-| `NPM_TOKEN` | 上述 `npm` 环境的 Environment secrets | 只有声明了该环境的作业能读到，PR 与构建作业读不到。Granular access token，对 `@violetjs` 内的包授予 Read and write，并允许在 CI 中绕过 2FA |
-| `@violetjs` 组织 | npmjs.com | 令牌所属账号必须是该组织成员且有发布权限 |
+| [Trusted publishing](https://docs.npmjs.com/trusted-publishers/) | npmjs.com → `@violetjs/kodama` → Settings | 添加 GitHub Actions：组织 `VOD-Studio`、仓库 `kodama`、工作流 `release.yml`、环境 `npm`，允许 `npm publish`。npm CLI 使用 OIDC，不需要发布令牌 |
 | GHCR 包可见性 | 组织 Packages → `kodama-service` → Package settings | 首次发布后包默认可能是私有的，改为 Public；镜像的 `org.opencontainers.image.source` 标签已把它关联到本仓库 |
 | 合并方式 | 仓库 Settings → General → Pull Requests | 只勾选 Allow rebase merging |
 | 分支保护 | 仓库 Settings → Branches → `main` | 要求通过 PR 合并；必需检查：`Lint`、`Core, storage and schema`、`External consumption`、`Platform (…)`、`Commit messages` |
 
-缺少令牌时 npm 作业会失败并提示，其余作业不受影响；配好后重跑即可，已发布的包会跳过。
+新绑定须在 2 天内首次成功发布，建议在下一次合并发版 PR 前配置，dry-run 不算。鉴权失败时核对绑定及发布权限，修复后重跑 npm 作业；已发布的包会跳过。确认 OIDC 发布成功且旧令牌没有其他使用者后，再撤销旧令牌并删除对应的 GitHub secret。
 
-npm 发布使用 `--provenance`（需要 `id-token: write`，已在工作流里声明）。之后是否改用 npm 的 Trusted Publishing（免令牌）尚未验证：需要 npm CLI 11.5.1 以上，并在 npmjs.com 为 `@violetjs/kodama` 登记本仓库的 `release.yml`。
+发布作业在 GitHub 托管机上使用 Node.js 24 自带的 npm（Trusted Publishing 要求 npm CLI 11.5.1 以上）。`id-token: write` 用于 OIDC 认证和 `--provenance` 来源证明。
