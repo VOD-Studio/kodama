@@ -168,7 +168,7 @@ jobs:
       fail-fast: false
       matrix:
         # 官方 runner 上可用的 Unix 目标；Windows 需要单独实现终端处理，尚未纳入。
-        os: [ubuntu-24.04-arm, macos-14]
+        os: [ubuntu-24.04-arm, macos-15]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

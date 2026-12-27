@@ -44,7 +44,7 @@
 |---|---|
 | WebAssembly（浏览器、Node） | 已验证：Chrome、Node 22/23、TanStack Start 生产构建 |
 | `x86_64-unknown-linux-musl`、`aarch64-unknown-linux-musl` | 已验证：静态链接，不依赖发行版的 glibc 版本；在 GitHub 官方 x64 与 arm64 runner 上构建并验收（真实 TTY） |
-| `aarch64-apple-darwin` | 已验证：在 macOS 14 runner 上构建并验收 |
+| `aarch64-apple-darwin` | 在 macOS 15 runner 上构建并验收（真实 TTY） |
 | 服务镜像 `linux/amd64`、`linux/arm64` | 已验证：各在原生 runner 上构建并冒烟测试 |
 | darwin-x64、win32-x64 | 计划，没有验证。Windows 的终端处理（备用屏、信号、resize）与 Unix 不同，需要单独实现；darwin-x64 的官方 runner 在退役，需另选 |
 
