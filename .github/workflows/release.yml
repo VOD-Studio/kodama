@@ -6,7 +6,7 @@ name: Release
 #   kodama 各平台归档    → 该 GitHub Release 的附件,带 SHA256SUMS 与构建来源证明
 #   kodama-service 镜像  → ghcr.io/vod-studio/kodama-service,多架构,带构建来源证明
 # 发布放在这里而不是监听 release 事件:GITHUB_TOKEN 创建的 Release 不会触发其他工作流。
-# package.yml 的构建作业接触不到凭据;NPM_TOKEN 只配置在 npm 环境里,只有 npm 作业能读到。
+# npm 只信任 release.yml 的 npm 环境；package.yml 负责打包，不授予发布身份。
 on:
   push:
     branches: [main]
@@ -99,15 +99,15 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
+          node-version: 24
+          package-manager-cache: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: npm-sdk
           path: pkgs
-      - name: Publish
+      - name: Publish via npm trusted publishing
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_REGISTRY: https://registry.npmjs.org
           VERSION: ${{ needs.release-please.outputs.version }}
         run: scripts/release/npm-publish.sh "pkgs/violetjs-kodama-$VERSION.tgz" publish
 
