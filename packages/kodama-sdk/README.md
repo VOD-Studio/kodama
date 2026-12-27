@@ -184,4 +184,4 @@ The package version follows semver. Rule changes are versioned separately as `ru
 
 ## License
 
-MIT. See [LICENSE](https://github.com/VOD-Studio/kodama/blob/main/LICENSE).
+The SDK code is licensed under [MIT](https://github.com/VOD-Studio/kodama/blob/main/LICENSE). The optional companion artwork is **not** covered by that license. Check the [artwork credits and usage terms](https://github.com/VOD-Studio/kodama/blob/main/packages/kodama-sdk/ASSET_NOTICES.md) before using or redistributing it.

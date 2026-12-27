@@ -184,4 +184,4 @@ pet.dispose(); // 停止绘制并清空区域
 
 ## 许可
 
-MIT，见 [LICENSE](https://github.com/VOD-Studio/kodama/blob/main/LICENSE)。
+SDK 代码采用 [MIT 许可](https://github.com/VOD-Studio/kodama/blob/main/LICENSE)。可选的伙伴美术素材**不在这份许可范围内**。使用或再分发前，请查阅[素材署名与使用条件](https://github.com/VOD-Studio/kodama/blob/main/packages/kodama-sdk/ASSET_NOTICES.md)。
