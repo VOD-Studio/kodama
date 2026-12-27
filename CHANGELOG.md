@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/VOD-Studio/kodama/compare/v0.5.0...v0.5.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **sdk:** 区分伙伴素材和 SDK 代码的许可范围 ([f3f1acc](https://github.com/VOD-Studio/kodama/commit/f3f1acc7efe5b52b1a55d7775afd7ecb718e7903))
+
 ## [0.5.0](https://github.com/VOD-Studio/kodama/compare/v0.4.0...v0.5.0) (2026-10-15)
 
 
